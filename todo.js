@@ -4,6 +4,22 @@ let rl = readline.createInterface({
         output: process.stdout
 });
 let tasks=[];
+
+function add_task(title,description){
+    const new_title=title.trim();
+    const new_desc=description.trim();
+    if(new_title.length==0){
+        console.log("Invalid Empty Title of Task");
+    }
+    if(new_desc.length==0){
+        console.log("Invalid Empty desciption of Task");
+    }
+    if(new_title.length>0 && new_desc.length>0){
+        tasks.push({task:title , description:description});
+        console.log("Task Added Successfully ! ");
+    }
+}
+
 console.log("----TODO APP----");
 function menu(){
 console.log("\nEnter 0 for exit ");
@@ -21,8 +37,9 @@ rl.question('Enter Option : ' , (input)=> {
         case 1:
             console.log("Add Task  ");
             rl.question('whats ur task ? : ', (tsk_input)=>{
+                
                 rl.question('Whats ur description ? : ' , (desc_input)=>{
-                    tasks.push({task:tsk_input , description:desc_input});
+                    add_task(tsk_input,desc_input);
                     menu();
                 });
             });
@@ -50,7 +67,7 @@ rl.question('Enter Option : ' , (input)=> {
         case 3:
             console.log("All Tasks : ");
             if(tasks.length==0){
-                console.log("empty");
+                console.log("No Tasks ");
             }
             else{
                 tasks.forEach((item,i)=>console.log(`${i+1}.${item.task} -> ${item.description}`));
