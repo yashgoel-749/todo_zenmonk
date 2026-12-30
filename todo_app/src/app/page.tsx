@@ -58,47 +58,45 @@ const startedit = (todo :Todo)=>{
 
   return (
         <div>
-          <h1 className="text-2xl font-bold mb-4 text-center">Todo App</h1>
+          <h1 >Todo App</h1>
             <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Enter your Title"
-                className="mr-5 border-collapse border"
             />
             <input
                 type="text"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Enter your Description"
-                className="mr-5 border-collapse border"
             />
-            <button onClick={handleSubmit} className="border-collapse border">Submit</button>
+            <button onClick={handleSubmit} >Submit</button>
             {submitted}
             <table className="mt-10 border-collapse border">
               <thead>
                 <tr>
-                  <th className="border p-5">Title</th>
-                  <th className="border p-2">Description</th>
-                  <th className="border p-2">Status</th>
-                  <th className="border p-2">Actions</th>
+                  <th >Title</th>
+                  <th >Description</th>
+                  <th >Status</th>
+                  <th >Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {todos.map((todo)=>(
                   <tr key={todo.id}>
-                    <td className="border p-2">{todo.title}</td>
-                    <td className="border p-2">{todo.description}</td>
-                    <td className="border p-2">
+                    <td >{todo.title}</td>
+                    <td >{todo.description}</td>
+                    <td >
                       <input
                         type="checkbox"
                         checked={todo.completed}
                         onChange={() => toggleStatus(todo.id)}
                       />
                     </td>
-                    <td className="border p-2">
-                      <button onClick={() => startedit(todo)} className="mr-3 border p-3">Update</button>
-                      <button onClick={() => deleteTodo(todo.id)} disabled={todo.completed} className={todo.completed?"bg-red-400 border p-3":"border p-3"}>Delete</button>
+                    <td>
+                      <button onClick={() => startedit(todo)}>Update</button>
+                      <button onClick={() => deleteTodo(todo.id)} disabled={todo.completed} >Delete</button>
                     </td>
                   </tr>
                 ))}
