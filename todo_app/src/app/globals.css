@@ -27,6 +27,12 @@ body {
   align-items: center;
 }
 
+button:disabled {
+  background-color: #e5e7eb;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
 h1 {
   color: rgb(213, 53, 53);
   text-align: center;
